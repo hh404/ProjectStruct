@@ -63,7 +63,7 @@ body {
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 4px;
-    padding: 2mm;
+    padding: 3mm; /* 增加内边距以提供更多空间 */
     page-break-inside: avoid;
 }
 
@@ -113,7 +113,9 @@ body {
 .members-print-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1mm;
+    gap: 2mm; /* 增加间距给文本更多空间 */
+    /* 确保网格项不会溢出 */
+    min-width: 0;
 }
 
 /* 成员卡片 - 紧凑设计 */
@@ -121,13 +123,16 @@ body {
     background: #fafafa;
     border: 1px solid #e2e8f0;
     border-radius: 4px;
-    padding: 2mm;
+    padding: 2.5mm; /* 稍微增加内边距 */
     display: flex;
     align-items: center;
     gap: 3mm;
     page-break-inside: avoid;
     border-left: 3px solid transparent;
-    min-height: 12mm;
+    min-height: 18mm; /* 进一步增加最小高度以容纳3行名字文本 */
+    /* 防止卡片内容溢出 */
+    min-width: 0;
+    overflow: hidden;
 }
 
 /* 成员卡片边框颜色 */
@@ -176,6 +181,8 @@ body {
     flex: 1;
     min-width: 0;
     line-height: 1.3;
+    /* 确保内容不会溢出 */
+    overflow: hidden;
 }
 
 .member-compact-info h4 {
@@ -183,18 +190,39 @@ body {
     font-weight: 600;
     color: #2d3748;
     margin-bottom: 2px;
-    white-space: nowrap;
+    /* 允许长名字换行显示 */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    line-height: 1.3;
+    max-height: 3.9em; /* 增加到3行以容纳更长的名字 */
     overflow: hidden;
-    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* 允许最多3行 */
+    -webkit-box-orient: vertical;
+}
+
+/* 为长名字提供更好的显示效果 */
+@media screen and (max-width: 800px) {
+    .member-compact-info h4 {
+        font-size: 10px;
+        line-height: 1.2;
+    }
 }
 
 .member-compact-info .role-small {
     font-size: 9px;
     color: #4a5568;
     margin-bottom: 2px;
-    white-space: nowrap;
+    /* 职位信息也允许换行 */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+    max-height: 2.6em; /* 稍微增加高度 */
     overflow: hidden;
-    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
 }
 
 .id-badge {
