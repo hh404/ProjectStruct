@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT项目 - 团队结构图</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 团队项目选择 -->
+    <div class="project-selector" id="projectSelector">
+        <div class="project-info">
+            <select id="projectSelect" class="project-select">
+                <!-- 动态生成项目选项 -->
+            </select>
+            <button id="newProjectBtn" class="new-project-btn">
+                <i class="fas fa-plus"></i> 新建团队
+            </button>
+            <button id="deleteProjectBtn" class="delete-project-btn" style="display: none;">
+                <i class="fas fa-trash"></i> 删除团队
+            </button>
+        </div>
+    </div>
+
+    <!-- 编辑模式控制 -->
+    <div class="edit-controls" id="editControls">
+        <button id="toggleEditMode" class="edit-btn">
+            <i class="fas fa-edit"></i> 编辑模式
+        </button>
+        <button id="addMemberBtn" class="add-btn" style="display: none;">
+            <i class="fas fa-user-plus"></i> 添加成员
+        </button>
+        <button id="saveDataBtn" class="save-btn" style="display: none;">
+            <i class="fas fa-save"></i> 保存数据
+        </button>
+        <button id="loadDataBtn" class="load-btn">
+            <i class="fas fa-upload"></i> 导入数据
+        </button>
+        <button id="exportDataBtn" class="export-btn">
+            <i class="fas fa-download"></i> 导出项目
+        </button>
+        <button id="exportIndexBtn" class="export-btn">
+            <i class="fas fa-list"></i> 导出索引
+        </button>
+        <button id="exportDataJsBtn" class="export-btn">
+            <i class="fas fa-archive"></i> 导出所有文件
+        </button>
+        <button id="exportPackageBtn" class="export-btn">
+            <i class="fas fa-box"></i> 一键打包
+        </button>
+        <button id="printBtn" class="print-btn">
+            <i class="fas fa-print"></i> 打印
+        </button>
+        <button id="checkSystemBtn" class="check-btn">
+            <i class="fas fa-check-circle"></i> 检查系统
+        </button>
+        <button id="clearDataBtn" class="delete-btn">
+            <i class="fas fa-trash-alt"></i> 清除数据
+        </button>
+    </div>
+
+    <div class="print-container">
+        <header class="print-header">
+            <h1><i class="fas fa-sitemap"></i> <span id="projectTitle">IT项目团队结构</span></h1>
+            <p class="subtitle">Agile团队组织架构 - 2024 | 总人数: <span id="totalCount">15</span>人</p>
+        </header>
+
+        <div class="teams-print-grid">
+            <!-- Leadership Team -->
+            <div class="team-section">
+                <h2 class="team-title leadership"><i class="fas fa-crown"></i> 领导层</h2>
+                <div class="members-print-grid">
+                    <div class="member-print-card leadership">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rajesh" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Rajesh Kumar</h4>
+                            <p class="role-small">Product Owner</p>
+                            <span class="id-badge">EMP001</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card leadership">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Priya Sharma</h4>
+                            <p class="role-small">Squad Leader</p>
+                            <span class="id-badge">EMP002</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engineering Team -->
+            <div class="team-section">
+                <h2 class="team-title engineering"><i class="fas fa-code"></i> 工程团队</h2>
+                <div class="members-print-grid">
+                    <div class="member-print-card engineering">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Arjun" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Arjun Patel</h4>
+                            <p class="role-small">Engine Leader</p>
+                            <span class="id-badge">EMP003</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card engineering">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Deepak" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Deepak Singh</h4>
+                            <p class="role-small">Chapter Leader</p>
+                            <span class="id-badge">EMP004</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Team -->
+            <div class="team-section">
+                <h2 class="team-title backend"><i class="fas fa-server"></i> 后端开发</h2>
+                <div class="members-print-grid">
+                    <div class="member-print-card backend">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Vikram Reddy</h4>
+                            <p class="role-small">Backend Dev</p>
+                            <span class="id-badge">EMP005</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card backend">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Suresh" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Suresh Kumar</h4>
+                            <p class="role-small">GraphQL Dev</p>
+                            <span class="id-badge">EMP006</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card backend">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ankit" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Ankit Gupta</h4>
+                            <p class="role-small">API Developer</p>
+                            <span class="id-badge">EMP007</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Team -->
+            <div class="team-section">
+                <h2 class="team-title mobile"><i class="fas fa-mobile-alt"></i> 移动开发</h2>
+                <div class="members-print-grid">
+                    <div class="member-print-card mobile">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rohit" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Rohit Jain</h4>
+                            <p class="role-small">iOS Developer</p>
+                            <span class="id-badge">EMP008</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card mobile">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Kiran" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Kiran Verma</h4>
+                            <p class="role-small">Android Dev</p>
+                            <span class="id-badge">EMP009</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card mobile">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Neha" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Neha Agarwal</h4>
+                            <p class="role-small">Mobile UI/UX</p>
+                            <span class="id-badge">EMP010</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QA Team -->
+            <div class="team-section">
+                <h2 class="team-title qa"><i class="fas fa-bug"></i> 质量保证</h2>
+                <div class="members-print-grid">
+                    <div class="member-print-card qa">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sanjay" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Sanjay Mehta</h4>
+                            <p class="role-small">QE Lead</p>
+                            <span class="id-badge">EMP011</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card qa">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Pooja" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Pooja Nair</h4>
+                            <p class="role-small">Test Engineer</p>
+                            <span class="id-badge">EMP012</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card qa">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Manish" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Manish Yadav</h4>
+                            <p class="role-small">Automation QE</p>
+                            <span class="id-badge">EMP013</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DevOps Team -->
+            <div class="team-section">
+                <h2 class="team-title devops"><i class="fas fa-cogs"></i> DevOps</h2>
+                <div class="members-print-grid">
+                    <div class="member-print-card devops">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ravi" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Ravi Chandra</h4>
+                            <p class="role-small">DevOps Engineer</p>
+                            <span class="id-badge">EMP014</span>
+                        </div>
+                    </div>
+                    <div class="member-print-card devops">
+                        <div class="avatar-small">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Amit" alt="头像">
+                        </div>
+                        <div class="member-compact-info">
+                            <h4>Amit Kumar</h4>
+                            <p class="role-small">Cloud Engineer</p>
+                            <span class="id-badge">EMP015</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="print-footer">
+            <p>最后更新: <span id="lastUpdate"></span> | 如需更新请联系IT部门</p>
+        </footer>
+    </div>
+
+    <!-- 添加成员模态框 -->
+    <div id="memberModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">添加新成员</h3>
+            <form id="memberForm">
+                <div class="form-group">
+                    <label for="memberName">姓名:</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberRole">职位:</label>
+                    <input type="text" id="memberRole" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberEmpId">工号:</label>
+                    <input type="text" id="memberEmpId" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberTeam">团队:</label>
+                    <select id="memberTeam" required>
+                        <option value="leadership">领导层</option>
+                        <option value="engineering">工程团队</option>
+                        <option value="backend">后端开发</option>
+                        <option value="mobile">移动开发</option>
+                        <option value="qa">质量保证</option>
+                        <option value="devops">DevOps</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="avatarType">头像类型:</label>
+                    <select id="avatarType" onchange="toggleAvatarInput()">
+                        <option value="generated">自动生成头像</option>
+                        <option value="upload">上传自定义头像</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="avatarSeedGroup">
+                    <label for="avatarSeed">头像种子 (可选):</label>
+                    <input type="text" id="avatarSeed" placeholder="用于生成头像的名字">
+                </div>
+                
+                <div class="form-group" id="avatarUploadGroup" style="display: none;">
+                    <label for="avatarUpload">上传头像:</label>
+                    <input type="file" id="avatarUpload" accept="image/*" onchange="handleAvatarUpload(event)">
+                    <div id="avatarPreview" style="margin-top: 10px; text-align: center;"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="save-member-btn">保存</button>
+                    <button type="button" id="cancelMember" class="cancel-btn">取消</button>
+                    <button type="button" id="deleteMember" class="delete-btn" style="display: none;">删除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 新建团队项目模态框 -->
+    <div id="projectModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="closeProjectModal">&times;</span>
+            <h3 id="projectModalTitle">新建团队项目</h3>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="projectName">项目名称:</label>
+                    <input type="text" id="projectName" placeholder="例如: IT项目团队结构" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">项目描述 (可选):</label>
+                    <textarea id="projectDescription" placeholder="项目简介..." rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="save-member-btn">创建项目</button>
+                    <button type="button" id="cancelProject" class="cancel-btn">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 隐藏的文件输入 -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 

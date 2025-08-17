@@ -1,0 +1,563 @@
+/* A4彩色打印优化样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: white;
+    color: #333;
+    line-height: 1.3;
+    font-size: 12px;
+}
+
+/* A4纸张尺寸和打印容器 */
+.print-container {
+    width: 210mm;
+    min-height: 297mm;
+    max-height: 297mm;
+    margin: 0 auto;
+    padding: 15mm;
+    background: white;
+    page-break-after: always;
+    overflow: hidden;
+}
+
+/* 头部样式 - 超紧凑设计 */
+.print-header {
+    text-align: center;
+    margin-bottom: 4mm;
+    padding: 3mm;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 4px;
+    color: white;
+}
+
+.print-header h1 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 1px;
+}
+
+.print-header h1 i {
+    margin-right: 4px;
+}
+
+.subtitle {
+    font-size: 9px;
+    opacity: 0.9;
+}
+
+/* 团队网格 - 动态2列布局 */
+.teams-print-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4mm;
+    align-items: start;
+}
+
+/* 团队部分 */
+.team-section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 2mm;
+    page-break-inside: avoid;
+}
+
+/* 团队标题 - 紧凑样式 */
+.team-title {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 2mm;
+    padding: 2mm 3mm;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: white;
+}
+
+.team-title i {
+    font-size: 10px;
+}
+
+/* 团队颜色主题 - 保持彩色打印效果 */
+.team-title.leadership {
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+}
+
+.team-title.engineering {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.team-title.backend {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.team-title.mobile {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.team-title.qa {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.team-title.devops {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* 成员网格 - 超紧凑2列布局 */
+.members-print-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1mm;
+}
+
+/* 成员卡片 - 紧凑设计 */
+.member-print-card {
+    background: #fafafa;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 2mm;
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    page-break-inside: avoid;
+    border-left: 3px solid transparent;
+    min-height: 12mm;
+}
+
+/* 成员卡片边框颜色 */
+.member-print-card.leadership {
+    border-left-color: #19547b;
+}
+
+.member-print-card.engineering {
+    border-left-color: #667eea;
+}
+
+.member-print-card.backend {
+    border-left-color: #f5576c;
+}
+
+.member-print-card.mobile {
+    border-left-color: #4facfe;
+}
+
+.member-print-card.qa {
+    border-left-color: #43e97b;
+}
+
+.member-print-card.devops {
+    border-left-color: #fa709a;
+}
+
+/* 头像 */
+.avatar-small {
+    width: 10mm;
+    height: 10mm;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 0.5px solid #ddd;
+}
+
+.avatar-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 成员信息 */
+.member-compact-info {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.member-compact-info h4 {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-compact-info .role-small {
+    font-size: 9px;
+    color: #4a5568;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.id-badge {
+    font-size: 8px;
+    color: #666;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+/* 底部信息 */
+.print-footer {
+    position: fixed;
+    bottom: 10mm;
+    left: 15mm;
+    right: 15mm;
+    text-align: center;
+    font-size: 9px;
+    color: #666;
+    border-top: 1px solid #eee;
+    padding-top: 2mm;
+}
+
+/* 确保打印时的样式 */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+    
+    .print-container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        box-shadow: none !important;
+    }
+    
+    /* 保持彩色渐变 */
+    .print-header,
+    .team-title.leadership,
+    .team-title.engineering,
+    .team-title.backend,
+    .team-title.mobile,
+    .team-title.qa,
+    .team-title.devops {
+        -webkit-print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+    
+    /* 确保边框颜色打印 */
+    .member-print-card {
+        -webkit-print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+    
+    .teams-print-grid {
+        height: auto !important;
+        max-height: none !important;
+    }
+    
+    .team-section {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    
+    .member-print-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}
+
+/* 屏幕预览样式 */
+@media screen {
+    body {
+        background: #f5f5f5;
+        padding: 20px;
+    }
+    
+    .print-container {
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ddd;
+    }
+    
+    .member-print-card:hover {
+        background: #f0f0f0;
+        transform: translateY(-1px);
+        transition: all 0.2s ease;
+    }
+}
+
+/* 确保所有内容适合A4纸张 */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+/* 项目选择器 */
+.project-selector {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.project-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-select {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+    min-width: 180px;
+    max-width: 250px;
+}
+
+.new-project-btn {
+    background: #48bb78;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.delete-project-btn {
+    background: #f56565;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.new-project-btn:hover,
+.delete-project-btn:hover {
+    opacity: 0.8;
+    transform: translateY(-1px);
+}
+
+/* 编辑控制面板 */
+.edit-controls {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    max-width: 300px;
+}
+
+.edit-controls button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.3s ease;
+}
+
+.edit-controls button:hover {
+    background: #5a6fd8;
+    transform: translateY(-1px);
+}
+
+.edit-controls .add-btn {
+    background: #48bb78;
+}
+
+.edit-controls .save-btn {
+    background: #ed8936;
+}
+
+.edit-controls .delete-btn {
+    background: #f56565;
+}
+
+.edit-controls .load-btn,
+.edit-controls .export-btn {
+    background: #4299e1;
+}
+
+.edit-controls .check-btn {
+    background: #38a169;
+}
+
+/* 编辑模式样式 */
+.edit-mode .member-print-card {
+    cursor: pointer;
+    position: relative;
+}
+
+.edit-mode .member-print-card:hover {
+    background: #e2e8f0 !important;
+    transform: scale(1.02);
+}
+
+.edit-mode .member-print-card::after {
+    content: "✏️";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    font-size: 6px;
+    opacity: 0.7;
+}
+
+/* 模态框样式 */
+.modal {
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    color: #aaa;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* 头像上传样式 */
+#avatarUpload {
+    padding: 8px;
+    border: 2px dashed #ddd !important;
+    border-radius: 8px;
+    background: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#avatarUpload:hover {
+    border-color: #007bff !important;
+    background: #f0f8ff;
+}
+
+#avatarPreview {
+    min-height: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+#avatarType {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    font-size: 12px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.form-actions button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.save-member-btn {
+    background: #48bb78;
+    color: white;
+}
+
+.cancel-btn {
+    background: #cbd5e0;
+    color: #2d3748;
+}
+
+.delete-btn {
+    background: #f56565;
+    color: white;
+}
+
+/* 打印时隐藏编辑控件 */
+@media print {
+    .project-selector,
+    .edit-controls {
+        display: none !important;
+    }
+}
+
+/* 隐藏不需要的元素 */
+.search-container,
+.filter-container {
+    display: none !important;
+} 

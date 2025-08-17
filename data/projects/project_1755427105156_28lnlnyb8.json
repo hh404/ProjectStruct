@@ -1,0 +1,46 @@
+{
+  "id": "project_1755427105156_28lnlnyb8",
+  "name": "b",
+  "description": "",
+  "createdAt": "2025-08-17T10:38:25.156Z",
+  "lastModified": "2025-08-17T10:38:35.559Z",
+  "teams": {
+    "leadership": {
+      "name": "领导层",
+      "icon": "fas fa-crown",
+      "members": [
+        {
+          "name": "b1",
+          "role": "aa",
+          "empId": "asas",
+          "avatarSeed": "b1"
+        }
+      ]
+    },
+    "engineering": {
+      "name": "工程团队",
+      "icon": "fas fa-code",
+      "members": []
+    },
+    "backend": {
+      "name": "后端开发",
+      "icon": "fas fa-server",
+      "members": []
+    },
+    "mobile": {
+      "name": "移动开发",
+      "icon": "fas fa-mobile-alt",
+      "members": []
+    },
+    "qa": {
+      "name": "质量保证",
+      "icon": "fas fa-bug",
+      "members": []
+    },
+    "devops": {
+      "name": "DevOps",
+      "icon": "fas fa-cogs",
+      "members": []
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "2.0",
+  "lastUpdate": "2025-08-17T10:51:50.425Z",
+  "currentProjectId": "project_1755427090798_1xpa4pql9",
+  "projects": {
+    "project_default_001": {
+      "id": "project_default_001",
+      "name": "IT项目团队结构",
+      "description": "默认团队项目",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "fileName": "project_default_001.json"
+    },
+    "project_1755427090798_1xpa4pql9": {
+      "id": "project_1755427090798_1xpa4pql9",
+      "name": "a",
+      "description": "",
+      "createdAt": "2025-08-17T10:38:10.801Z",
+      "fileName": "project_1755427090798_1xpa4pql9.json"
+    },
+    "project_1755427105156_28lnlnyb8": {
+      "id": "project_1755427105156_28lnlnyb8",
+      "name": "b",
+      "description": "",
+      "createdAt": "2025-08-17T10:38:25.156Z",
+      "fileName": "project_1755427105156_28lnlnyb8.json"
+    }
+  }
+}
